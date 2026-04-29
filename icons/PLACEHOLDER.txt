@@ -1,0 +1,10 @@
+PLACEHOLDER ICONS NEEDED
+
+To use this extension, you need to add three icon files:
+- icon16.png
+- icon48.png  
+- icon128.png
+
+See ICON_INSTRUCTIONS.md in the parent folder for how to create these.
+
+For quick testing, you can use any PNG images and rename them accordingly.

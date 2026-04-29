@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - JobApply Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(-4px);
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 4px 8px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .helper-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .helper-text a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .helper-text a:hover {
+            text-decoration: underline;
+        }
+
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .toggle-label {
+            flex: 1;
+        }
+
+        .toggle-label strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .toggle-label small {
+            color: #666;
+        }
+
+        .toggle {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 26px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-box strong {
+            color: #1e40af;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #1e40af;
+        }
+
+        .info-box li {
+            margin-bottom: 4px;
+        }
+
+        .password-input {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            user-select: none;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-active {
+            background: #10b981;
+        }
+
+        .status-inactive {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="#" class="back-button" id="backButton">
+            ← Back
+        </a>
+
+        <h1>⚙️ Settings</h1>
+        <p class="subtitle">Configure your JobApply Assistant preferences and AI features</p>
+
+        <div class="success-message" id="successMessage">
+            Settings saved successfully!
+        </div>
+
+        <form id="settingsForm">
+            <!-- AI Features -->
+            <div class="form-section">
+                <h2 class="section-title">
+                    🤖 AI Cover Letter Generation
+                    <span class="badge">Claude API</span>
+                </h2>
+
+                <div class="info-box">
+                    <strong>How to get your Claude API key:</strong>
+                    <ul>
+                        <li>Go to <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a></li>
+                        <li>Sign up or log in to your account</li>
+                        <li>Navigate to "API Keys" section</li>
+                        <li>Click "Create Key" and copy the key</li>
+                        <li>Paste it below (it starts with "sk-ant-")</li>
+                    </ul>
+                </div>
+
+                <div class="toggle-group">
+                    <div class="toggle-label">
+                        <strong>Enable AI Cover Letters</strong>
+                        <small>Generate personalized cover letters using Claude AI</small>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="aiEnabled">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="claudeApiKey">
+                        Claude API Key
+                        <span id="apiKeyStatus"></span>
+                    </label>
+                    <div class="password-input">
+                        <input
+                            type="password"
+                            id="claudeApiKey"
+                            placeholder="sk-ant-api03-..."
+                        >
+                        <span class="password-toggle" onclick="togglePassword()">👁️</span>
+                    </div>
+                    <div class="helper-text">
+                        Your API key is stored securely in your browser and never shared.
+                        Get your key from <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="claudeModel">Claude Model</label>
+                    <select id="claudeModel">
+                        <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (Recommended)</option>
+                        <option value="claude-opus-4-7">Claude Opus 4.7 (Most Capable)</option>
+                        <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (Fastest)</option>
+                    </select>
+                    <div class="helper-text">
+                        Sonnet offers the best balance of quality and cost. Opus is more creative but slower and more expensive.
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-secondary" onclick="testApiKey()">
+                    Test API Key
+                </button>
+            </div>
+
+            <!-- Auto-fill Settings -->
+            <div class="form-section">
+                <h2 class="section-title">🎯 Auto-Fill Preferences</h2>
+
+                <div class="toggle-group">
+                    <div class="toggle-label">
+                        <strong>Enable Auto-Fill</strong>
+                        <small>Automatically fill job application forms</small>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="autoFillEnabled" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-group">
+                    <div class="toggle-label">
+                        <strong>Auto-fill on Page Load</strong>
+                        <small>Start filling forms as soon as they load</small>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="autoFillOnLoad">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-group">
+                    <div class="toggle-label">
+                        <strong>Save Applications Automatically</strong>
+                        <small>Track all applications in your dashboard</small>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="saveApplications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+        </form>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

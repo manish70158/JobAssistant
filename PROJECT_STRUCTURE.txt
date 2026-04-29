@@ -1,0 +1,89 @@
+JobApplyAssistant/
+│
+├── 📄 DOCUMENTATION
+│   ├── README.md                        # Main project documentation
+│   ├── QUICK_START.md                   # 5-minute setup guide
+│   ├── AI_COVER_LETTER_SETUP.md        # Complete AI setup guide ⭐ NEW
+│   ├── SECURITY.md                      # Privacy & security info ⭐ NEW
+│   ├── CHANGELOG_AI_INTEGRATION.md      # Technical changes ⭐ NEW
+│   ├── SETUP_SUMMARY.md                 # Quick reference ⭐ NEW
+│   ├── PROJECT_OVERVIEW.md              # Architecture overview
+│   ├── ICON_INSTRUCTIONS.md             # Icon setup help
+│   └── PROJECT_STRUCTURE.txt            # This file
+│
+├── 🔧 CONFIGURATION
+│   ├── manifest.json                    # Chrome extension manifest
+│   ├── .gitignore                       # Protects API keys ⭐ NEW
+│   └── src/config.js                    # API config template ⭐ NEW
+│
+├── 💻 SOURCE CODE
+│   └── src/
+│       ├── background.js                # Service worker (AI integrated) ⭐ UPDATED
+│       ├── linkedin-autofill.js         # LinkedIn automation
+│       └── naukri-autofill.js           # Naukri automation
+│
+├── 🎨 USER INTERFACE
+│   └── ui/
+│       ├── popup.html                   # Main popup UI ⭐ UPDATED
+│       ├── popup.js                     # Popup functionality ⭐ UPDATED
+│       ├── popup.css                    # Popup styling
+│       ├── profile.html                 # Profile editor
+│       ├── profile.js                   # Profile logic
+│       ├── applications.html            # Application tracker
+│       ├── applications.js              # Tracker logic
+│       ├── settings.html                # Settings page ⭐ NEW
+│       └── settings.js                  # Settings logic ⭐ NEW
+│
+└── 🖼️ ASSETS
+    └── icons/
+        ├── icon16.png                   # 16x16 toolbar icon
+        ├── icon48.png                   # 48x48 extension icon
+        └── icon128.png                  # 128x128 store icon
+
+═══════════════════════════════════════════════════════════
+
+⭐ NEW FILES (AI Integration):
+   • src/config.js
+   • ui/settings.html
+   • ui/settings.js
+   • AI_COVER_LETTER_SETUP.md
+   • SECURITY.md
+   • CHANGELOG_AI_INTEGRATION.md
+   • SETUP_SUMMARY.md
+   • .gitignore
+
+✏️ UPDATED FILES:
+   • src/background.js (Claude API integration)
+   • ui/popup.html (Settings button)
+   • ui/popup.js (Settings navigation)
+   • QUICK_START.md (AI section)
+
+═══════════════════════════════════════════════════════════
+
+🎯 KEY FEATURES:
+
+✅ Auto-fill job applications (LinkedIn, Naukri)
+✅ AI cover letter generation (Claude API) ⭐ NEW
+✅ Application tracking & history
+✅ Profile management
+✅ Settings & configuration ⭐ NEW
+✅ Privacy-focused (local storage only)
+
+═══════════════════════════════════════════════════════════
+
+📖 START HERE:
+
+1. Quick Setup → Read QUICK_START.md
+2. AI Setup → Read AI_COVER_LETTER_SETUP.md
+3. Summary → Read SETUP_SUMMARY.md
+4. Security → Read SECURITY.md
+
+═══════════════════════════════════════════════════════════
+
+🔗 IMPORTANT LINKS:
+
+• Get Claude API: https://console.anthropic.com/
+• Pricing Info: https://anthropic.com/pricing
+• API Docs: https://docs.anthropic.com/
+
+═══════════════════════════════════════════════════════════

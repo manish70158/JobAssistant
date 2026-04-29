@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - JobApply Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(-4px);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="#" class="back-button" id="backButton">
+            ← Back
+        </a>
+
+        <h1>Edit Your Profile</h1>
+        <p class="subtitle">Fill in your details to enable auto-fill for job applications</p>
+
+        <div class="success-message" id="successMessage">
+            Profile saved successfully!
+        </div>
+
+        <form id="profileForm">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h2 class="section-title">Personal Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Current Location *</label>
+                        <input type="text" id="location" placeholder="City, State" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Information -->
+            <div class="form-section">
+                <h2 class="section-title">Professional Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="yearsOfExperience">Years of Experience *</label>
+                        <input type="number" id="yearsOfExperience" min="0" max="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="noticePeriod">Notice Period (days)</label>
+                        <input type="number" id="noticePeriod" placeholder="e.g., 30">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="currentCtc">Current CTC (Annual)</label>
+                        <input type="text" id="currentCtc" placeholder="e.g., 12 LPA">
+                    </div>
+                    <div class="form-group">
+                        <label for="expectedCtc">Expected CTC (Annual)</label>
+                        <input type="text" id="expectedCtc" placeholder="e.g., 15 LPA">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="skills">Skills *</label>
+                    <textarea id="skills" placeholder="List your key skills (comma-separated)" required></textarea>
+                    <div class="helper-text">e.g., JavaScript, React, Node.js, Python, AWS</div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="form-section">
+                <h2 class="section-title">Education</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="qualification">Highest Qualification</label>
+                        <select id="qualification">
+                            <option value="">Select</option>
+                            <option value="High School">High School</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Bachelor's">Bachelor's Degree</option>
+                            <option value="Master's">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="college">College/University</label>
+                        <input type="text" id="college">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work Authorization -->
+            <div class="form-section">
+                <h2 class="section-title">Work Authorization</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="workAuthorization">Authorized to work?</label>
+                        <select id="workAuthorization">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="requiresSponsorship">Require sponsorship?</label>
+                        <select id="requiresSponsorship">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="willingToRelocate">Willing to relocate?</label>
+                    <select id="willingToRelocate">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="form-section">
+                <h2 class="section-title">Professional Links (Optional)</h2>
+                <div class="form-group">
+                    <label for="linkedinUrl">LinkedIn Profile URL</label>
+                    <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/yourprofile">
+                </div>
+                <div class="form-group">
+                    <label for="portfolio">Portfolio/Website URL</label>
+                    <input type="url" id="portfolio" placeholder="https://yourportfolio.com">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+        </form>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>
